@@ -1,63 +1,54 @@
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=32&pause=1000&color=F70000&center=true&vCenter=true&width=700&lines=Ecommerce+Store+%F0%9F%92%B3;MERN+Stack+%F0%9F%92%A1;Professional+%26+Beautiful+UI;By+Uzairrr21"/>
-  <br>
-  <img src="https://user-images.githubusercontent.com/674621/159151394-53b7c703-2cf8-4b11-8c46-6a0b7b6e8a16.gif" width="600"/>
-</div>
+# E-commerce Store
 
----
+A full-stack ecommerce application built with the MERN stack. The project includes a React frontend, an Express and MongoDB backend, JWT-based authentication, protected admin workflows, cart and checkout flows, order history, and a product management dashboard.
 
-# 🛒 <span style="color:#F70000">Ecommerce Store</span>
+## Overview
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Backend-Node.js-green?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Frontend-React-blue?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Database-MongoDB-brightgreen?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Author-Uzairrr21-orange?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/License-MIT-purple?style=for-the-badge"/>
-</div>
+The application is organized as two independently runnable parts:
 
----
+- `backend/` exposes a REST API for products, users, and orders.
+- `frontend/` provides the customer-facing shopping experience and the admin interface.
 
-<div align="center">
-  <img src="https://media.giphy.com/media/26ufnwz3wDUli7GU0/giphy.gif" width="200"/>
-</div>
+The backend is secured with Helmet, CORS restrictions, MongoDB input sanitization, request rate limiting, and route-level authorization checks. The frontend uses React Router, Bootstrap, and a shared context layer for auth and cart state.
 
----
+## Key Capabilities
 
-## 📧 Contact & Socials
-<span style="color:#0078D7">Email:</span> uzairmoazzam21@gmail.com  
-<span style="color:#0078D7">GitHub:</span> [Uzairrr21](https://github.com/Uzairrr21)  
+- Product browsing with featured product landing content.
+- Shopping cart persistence in local storage.
+- Checkout flow with shipping details and payment method selection.
+- User registration, login, profile updates, and order history.
+- Admin-only product management for create, edit, and delete operations.
+- Order creation, order lookup, payment status updates, and delivery status updates.
+- Backend health endpoint for operational checks.
 
----
+## Technology Stack
 
-## 🚀 Overview
-<span style="color:#F70000">Ecommerce Store</span> is a modern, scalable, and feature-rich ecommerce platform built with the MERN stack (MongoDB, Express, React, Node.js). It demonstrates best practices in full-stack development, authentication, state management, and responsive UI. 
+**Frontend**
 
----
+- React 18
+- React Router v6
+- Axios
+- Bootstrap 5 and React Bootstrap
 
-## 🏆 Features
-- 🛍️ Product Catalog & Search
-- 🛒 Cart & Checkout
-- 👤 User Authentication & Profile
-- 📦 Order Management & History
-- 🛡️ Admin Panel (CRUD for Products)
-- 🌈 Responsive & Animated UI
-- 🔒 Secure JWT Auth & Role-based Access
-- ⚡ RESTful API & Error Handling
-- 🧩 Modular Code Structure
-- 🎨 Custom CSS & Animations
+**Backend**
 
----
+- Node.js
+- Express
+- MongoDB with Mongoose
+- JSON Web Tokens for auth
+- bcryptjs for password hashing
+- Helmet, CORS, rate limiting, and MongoDB sanitization
 
-## 🏗️ Project Structure
+## Repository Structure
+
 ```text
-ecommerce-store/
+E-commerce-Store/
 ├── backend/
+│   ├── config/
 │   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── config/
 │   ├── server.js
 │   └── package.json
 ├── frontend/
@@ -71,145 +62,179 @@ ecommerce-store/
 └── README.md
 ```
 
----
+## Backend Architecture
 
-## 🖥️ Frontend (React)
-**Tech:** React, Context API, CSS, Animations  
-**Key Components:**
-  - `ProductList`, `Product`, `Cart`, `Checkout`, `OrderHistory`, `AdminPanel`, `Login`, `Register`, `UserProfile`, `Header`, `ErrorBoundary`, `NotFound`
-**State Management:** Context API (`AppContext.js`) for global state  
-**Styling:** Responsive design, custom CSS, animated transitions  
-**Error Handling:** Error boundaries, 404 page  
-**UI:** Modern, mobile-friendly, animated SVGs, GIFs, and spinners
+The backend is split into the usual Express layers:
 
----
+- `server.js` wires middleware, routes, security controls, and the health endpoint.
+- `config/db.js` connects to MongoDB using `MONGODB_URI`.
+- `controllers/` contain business logic for products, users, and orders.
+- `routes/` expose the HTTP API.
+- `middleware/` handles authentication, admin authorization, 404s, and structured error responses.
+- `models/` define the `User`, `Product`, and `Order` schemas.
 
-## 🛠️ Backend (Node.js & Express)
-**Tech:** Node.js, Express, MongoDB (Mongoose), JWT, bcrypt  
-**Key Files:**
-  - `server.js`: Entry point
-  - `models/`: Mongoose schemas (`Product.js`, `User.js`, `Order.js`)
-  - `controllers/`: Business logic
-  - `routes/`: API endpoints
-  - `middleware/`: Auth & error handling
-  - `config/db.js`: MongoDB connection
-**Features:**
-  - RESTful API for products, users, orders
-  - JWT authentication & authorization
-  - Error handling middleware
-  - Modular controllers and routes
+### Backend Behavior
 
----
+- Authentication is JWT-based and stored as a bearer token.
+- Admin access is enforced on protected product and delivery endpoints.
+- Failed login attempts are rate-limited and temporarily locked out.
+- Product responses normalize stock into a `countInStock` field for frontend compatibility.
+- Order creation validates items, shipping data, and product IDs before saving.
 
-## 🔒 Authentication & Security
-- JWT-based authentication for secure login/register
-- Role-based access for admin features
-- Password hashing with bcrypt
-- Error handling for robust API responses
-- Input validation & sanitization
+## Frontend Architecture
 
----
+The frontend is a single-page app with shared app state and route protection.
 
-## 🗄️ Database (MongoDB)
-**Models:**
-  - `User`: Authentication, profile
-  - `Product`: Catalog, details
-  - `Order`: Cart, checkout, history
-**Connection:** Configured in `config/db.js`
+- `src/context/AppContext.js` centralizes auth, cart, order, and request state.
+- `src/App.js` defines routes for the storefront, checkout flow, profile pages, order pages, and admin pages.
+- `Header` renders the user menu, cart badge, and admin entry point.
+- `Checkout` calculates totals locally and submits orders to the backend.
+- `AdminPanel` handles product management for admin users.
 
----
+### Frontend Pages
 
-## 📦 Installation & Setup
+- Home / featured products
+- Cart
+- Login and register
+- Profile
+- Order history
+- Checkout
+- Order confirmation
+- Admin panel
+- Product create and edit screens
+- Not found page
+
+## API Endpoints
+
+All protected endpoints expect `Authorization: Bearer <token>`.
+
+### Health
+
+- `GET /api/health` - service and middleware health check.
+
+### Products
+
+- `GET /api/products` - list products with optional `keyword` and `pageNumber` query params.
+- `GET /api/products/featured` - fetch featured products.
+- `GET /api/products/:id` - fetch a single product.
+- `POST /api/products` - create a product, admin only.
+- `PUT /api/products/:id` - update a product, admin only.
+- `DELETE /api/products/:id` - delete a product, admin only.
+
+### Users
+
+- `POST /api/users/login` - authenticate a user.
+- `POST /api/users` - register a new user.
+- `GET /api/users/profile` - get the current user profile.
+- `PUT /api/users/profile` - update the current user profile.
+- `POST /api/users/admin` - create an admin user, admin only.
+
+### Orders
+
+- `POST /api/orders` - create a new order.
+- `GET /api/orders/myorders` - list the authenticated user’s orders.
+- `GET /api/orders/:id` - fetch an order by ID.
+- `GET /api/orders` - list all orders, admin only.
+- `PUT /api/orders/:id/pay` - mark an order as paid.
+- `PUT /api/orders/:id/deliver` - mark an order as delivered, admin only.
+
+## Environment Variables
+
+### Backend
+
+Create `backend/.env` with:
+
+```env
+NODE_ENV=development
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+FRONTEND_URL=http://localhost:3000
+```
+
+### Frontend
+
+Create `frontend/.env` with:
+
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 18 or newer
+- MongoDB instance or MongoDB Atlas connection string
+
+### Install Dependencies
 
 ```bash
-# Clone the repository
-git clone https://github.com/Uzairrr21/ecommerce-store.git
-cd ecommerce-store
-
-# Backend setup
 cd backend
 npm install
-# Create .env file (see below)
-npm start
 
-# Frontend setup
 cd ../frontend
 npm install
+```
+
+### Run the Backend
+
+```bash
+cd backend
+npm run server
+```
+
+For production-style execution:
+
+```bash
+cd backend
 npm start
 ```
 
----
+### Run the Frontend
 
-## ⚙️ Environment Variables
-Create a `.env` file in both `backend/` and `frontend/` folders. Example for backend:
-```env
-MONGO_URI=your_mongodb_uri
-JWT_SECRET=your_jwt_secret
-PORT=5000
+```bash
+cd frontend
+npm start
 ```
 
----
+The React app runs on `http://localhost:3000` by default, and the backend runs on `http://localhost:5000` unless `PORT` is changed.
 
-## 📋 API Endpoints
-| Resource   | Endpoint             | Methods         | Description                |
-|------------|----------------------|-----------------|----------------------------|
-| Products   | `/api/products`      | GET, POST, PUT, DELETE | CRUD operations           |
-| Users      | `/api/users`         | POST, GET       | Register, login, profile   |
-| Orders     | `/api/orders`        | POST, GET       | Place order, view history  |
+## Available Scripts
 
----
+### Backend
 
-## 🖌️ Animations & UI
-- Animated SVG banners in README
-- Modern, responsive UI in frontend
-- Loading spinners and transitions in React components
-- GIFs and color badges for visual appeal
+- `npm start` - start the API with Node.js.
+- `npm run server` - start the API with Nodemon for development.
 
----
+### Frontend
 
-## 🚀 Deployment
-You can deploy this app on platforms like **Vercel**, **Netlify** (frontend), and **Heroku**, **Render** (backend).  
-Update your environment variables and follow platform-specific guides for deployment.
+- `npm start` - start the React development server.
+- `npm run build` - create a production build.
+- `npm test` - run the React test runner.
+- `npm run eject` - eject from Create React App.
 
----
+## Security Notes
 
-## 🧪 Testing
-- Backend: Use tools like **Jest** or **Mocha** for API testing
-- Frontend: Use **React Testing Library** and **Jest** for component/unit tests
+- Passwords are hashed with bcrypt before storage.
+- JWTs are used for authenticated requests.
+- The backend applies Helmet, CORS allow-listing, MongoDB query sanitization, and request limiting.
+- Login and registration endpoints use additional rate limiting.
+- Admin-only operations are enforced on the server, not just in the UI.
 
----
+## Implementation Notes
 
-## ❓ FAQ
-**Q: How do I add a new product?**  
-A: Login as admin, go to Admin Panel, and use the product creation form.
+- Product models support categories, featured flags, searchable text fields, and stock tracking.
+- Checkout currently captures a payment method and order totals, but it does not integrate with an external payment processor.
+- The frontend persists user and cart state to local storage for session continuity.
+- The app is designed to work as a decoupled frontend and backend, so the frontend API base URL must match the backend deployment target.
 
-**Q: How do I deploy the app?**  
-A: See the Deployment section above for platform options.
+## Deployment Considerations
 
-**Q: How do I report a bug or request a feature?**  
-A: Open an issue or pull request on [GitHub](https://github.com/Uzairrr21/E-commerce-Store.git).
+- Set `FRONTEND_URL` to the deployed frontend origin so CORS continues to work.
+- Set `REACT_APP_API_URL` to the deployed backend URL before building the frontend.
+- Ensure `MONGODB_URI` and `JWT_SECRET` are configured in production.
 
----
+## License
 
-## 🧑‍💻 Author
-**GitHub:** [Uzairrr21](https://github.com/Uzairrr21)  
-**Email:** uzairmoazzam21@gmail.com  
-
----
-
-## 🌟 Contributing
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.  
-
-
----
-
-## 📄 License
-This project is licensed under the MIT License.
-
----
-
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&color=00F700&center=true&vCenter=true&width=600&lines=Thank+You+for+visiting+the+project!+%F0%9F%91%8B"/>
-  <br>
-
-</div>
+No explicit license file is included in this repository.
